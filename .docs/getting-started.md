@@ -81,6 +81,7 @@ Use the animator whose type matches the target property:
 
 | Class | Property type |
 | --- | --- |
+| `AnimatorBool` | `bool` |
 | `AnimatorFloat` | `float` |
 | `AnimatorInt` | `int` |
 | `AnimatorVector2` | `Vector2` |

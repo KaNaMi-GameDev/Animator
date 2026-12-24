@@ -68,9 +68,14 @@ For vector and color targets, a component whose minimum and maximum are both
 zero keeps the matching component from the base target. Other components are
 sampled independently. Reversed minimum and maximum values are normalized.
 
-The available target types are `float`, `int`, `Vector2`, `Vector3`, `Vector4`,
-and `Color`. `AnimatorFloat` also provides degree-oriented target fields. With
-the `radians_as_degrees` Inspector hint, displayed values are degrees while the
+The available target types are `bool`, `float`, `int`, `Vector2`, `Vector3`,
+`Vector4`, and `Color`. `AnimatorBool` has `target_to_rand_enabled` and
+`target_from_rand_enabled` switches. Each enabled switch chooses `true` or
+`false` randomly when its endpoint is sampled. Leave `target_as_relative`
+disabled for boolean targets.
+
+`AnimatorFloat` also provides degree-oriented target fields. With the
+`radians_as_degrees` Inspector hint, displayed values are degrees while the
 stored GDScript values remain radians.
 
 ## Property paths

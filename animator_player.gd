@@ -1,5 +1,5 @@
+@icon("./resources/icons/animator_player.svg")
 @tool
-@icon("../resources/icons/animator_player.svg")
 class_name AnimatorPlayer extends Node
 
 #region Signals

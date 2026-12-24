@@ -10,7 +10,7 @@ shared enums, exports, player references, validation, and common playback data.
 
 | Enum or method | Description |
 | --- | --- |
-| `Animator.Type` | `NONE`, `FLOAT`, `INT`, `VECTOR2`, `VECTOR3`, `VECTOR4`, `COLOR`. |
+| `Animator.Type` | `NONE`, `FLOAT`, `INT`, `VECTOR2`, `VECTOR3`, `VECTOR4`, `COLOR`, `BOOL`. |
 | `Animator.Mode` | `CHAIN` or `PARALLEL`. |
 | `type_to_string(type)` | Static helper that returns a readable type label. |
 | `get_type()` | Returns this animator's `Animator.Type`. |
@@ -37,12 +37,17 @@ Each typed animator inherits the shared options from `Animator` and provides
 
 | Class | Target members |
 | --- | --- |
+| `AnimatorBool` | Boolean targets and independently randomized start/end switches. |
 | `AnimatorFloat` | Float targets and bounds, with optional degree fields. |
 | `AnimatorInt` | Integer targets and bounds. |
 | `AnimatorVector2` | `Vector2` targets and component bounds. |
 | `AnimatorVector3` | `Vector3` targets and component bounds. |
 | `AnimatorVector4` | `Vector4` targets and component bounds. |
 | `AnimatorColor` | Color targets and RGBA bounds. |
+
+`AnimatorBool` samples an enabled random endpoint as either `true` or `false`.
+Its random switches are separate for the start and end values. The shared
+start switch is used only when `target_from_current` is disabled.
 
 Target values and the actual property must have the same Variant type. For
 example, `AnimatorFloat` can target `rotation:x`, while a whole `position`

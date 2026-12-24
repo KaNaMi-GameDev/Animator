@@ -6,7 +6,7 @@
 Animator is a small, scene-based animation module for Godot 4.8 or higher. It
 builds Tween sequences from typed `Animator` child nodes, making it useful when
 targets depend on current values or need to be chosen at runtime. `Animator` is
-the base node; `AnimatorFloat`, `AnimatorInt`, `AnimatorVector2`,
+the base node; `AnimatorBool`, `AnimatorFloat`, `AnimatorInt`, `AnimatorVector2`,
 `AnimatorVector3`, `AnimatorVector4`, and `AnimatorColor` define typed targets.
 
 ## Start here
@@ -33,10 +33,10 @@ func _ready() -> void:
 	player.play()
 ```
 
-Animator supports `float`, `int`, `Vector2`, `Vector3`, `Vector4`, and `Color`
-properties. It also supports randomized targets, duration, delay, per-animator
-chance, relative targets, chained or parallel animators, and next-player
-passes. For shader uniforms, target the material's
+Animator supports `bool`, `float`, `int`, `Vector2`, `Vector3`, `Vector4`, and
+`Color` properties. It also supports randomized targets, duration, delay,
+per-animator chance, relative targets, chained or parallel animators, and
+next-player passes. For shader uniforms, target the material's
 `shader_parameter/name` property with the matching typed animator.
 Use Animator when targets depend on runtime values or randomness; use
 AnimationPlayer when you need authored tracks.

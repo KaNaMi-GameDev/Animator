@@ -1,4 +1,5 @@
-@icon("../resources/icons/animator_player_data.svg")
+@icon("./resources/icons/animator_player_data.svg")
+@tool
 class_name AnimatorPlayerData extends Resource
 
 #region Exports

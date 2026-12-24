@@ -1,5 +1,5 @@
+@icon("./resources/icons/animator_vector4.svg")
 @tool
-@icon("../resources/icons/animator_vector4.svg")
 class_name AnimatorVector4 extends Animator
 
 #region Exports

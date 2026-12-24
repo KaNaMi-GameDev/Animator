@@ -16,9 +16,9 @@ create a Tween or emit `finished`.
 ## A property type is rejected
 
 Use the animator whose target type matches the property's Variant type. For
-example, use `AnimatorFloat` for `rotation:x` and `AnimatorVector3` for
-`position`. A whole `Vector3` property and one of its float components need
-different animator classes.
+example, use `AnimatorBool` for a boolean property, `AnimatorFloat` for
+`rotation:x`, and `AnimatorVector3` for `position`. A whole `Vector3` property
+and one of its float components need different animator classes.
 
 ## A nested property path is not found
 

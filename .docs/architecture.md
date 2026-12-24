@@ -74,6 +74,9 @@ Vector and color bounds are component-wise. If a component's minimum and
 maximum are both zero, the component keeps its base target value. Any other
 pair enables random sampling for that component.
 
+Boolean endpoints use their own random-enable switches. An enabled switch
+samples either `true` or `false`; start and end switches operate independently.
+
 Player and animator chance checks are independent. If the player chance fails,
 or all enabled animators fail their own chance checks, that call to `play()`
 does not start a tween.

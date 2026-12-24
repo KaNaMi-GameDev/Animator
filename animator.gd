@@ -1,5 +1,5 @@
+@icon("./resources/icons/animator.svg")
 @tool
-@icon("../resources/icons/animator.svg")
 class_name Animator extends Node
 
 #region Enums
@@ -11,6 +11,7 @@ enum Type {
 	VECTOR3,
 	VECTOR4,
 	COLOR,
+	BOOL,
 	}
 
 enum Mode {
@@ -67,17 +68,6 @@ var _initial_value_is_registered: bool
 #endregion
 
 #region Public Methods
-static func type_to_string(type: Type) -> String:
-	match type:
-		Type.FLOAT: return "Float"
-		Type.INT: return "Int"
-		Type.VECTOR2: return "Vector2"
-		Type.VECTOR3: return "Vector3"
-		Type.VECTOR4: return "Vector4"
-		Type.COLOR: return "Color"
-		_: return "None"
-
-
 func get_type() -> Type:
 	return _type
 
@@ -162,7 +152,7 @@ func _ready() -> void:
 
 
 func _to_string() -> String:
-	return "<Animator%s#%d>" % [type_to_string(_type), get_index()]
+	return "<Animator%s#%d>" % [_type_to_string(), get_index()]
 
 
 func _update_parent_reference() -> bool:
@@ -263,7 +253,19 @@ func _generate_push_message(source: Callable, message: String) -> String:
 		source_id = source.get_object_id()
 		source_method = source.get_method()
 
-	return "Animator%s#%d.%s :: %s" % [type_to_string(_type), source_id, source_method, message]
+	return "Animator%s#%d.%s :: %s" % [_type_to_string(), source_id, source_method, message]
+
+
+func _type_to_string() -> String:
+	match _type:
+		Type.FLOAT: return "Float"
+		Type.INT: return "Int"
+		Type.VECTOR2: return "Vector2"
+		Type.VECTOR3: return "Vector3"
+		Type.VECTOR4: return "Vector4"
+		Type.COLOR: return "Color"
+		Type.BOOL: return "Bool"
+		_: return "None"
 
 
 func _player_play() -> void:
