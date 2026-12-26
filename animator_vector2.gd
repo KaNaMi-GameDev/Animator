@@ -4,6 +4,8 @@ class_name AnimatorVector2 extends Animator
 
 #region Exports
 @export_group("Target", "target_")
+@export_tool_button("Reverse") var callback_reverse: Callable = _reverse_targets
+
 @export_subgroup("To", "target_to_")
 @export var target_to: Vector2
 @export var target_to_rand_min: Vector2
@@ -39,4 +41,22 @@ func _get_random_vector2_value(value: Vector2, rand_min: Vector2, rand_max: Vect
 		_get_random_float_value(value.x, rand_min.x, rand_max.x),
 		_get_random_float_value(value.y, rand_min.y, rand_max.y)
 		)
+
+
+func _reverse_targets() -> void:
+	var target_to_prev: Vector2 = target_to
+	var target_to_rand_min_prev: Vector2 = target_to_rand_min
+	var target_to_rand_max_prev: Vector2 = target_to_rand_max
+	
+	var target_from_prev: Vector2 = target_from
+	var target_from_rand_min_prev: Vector2 = target_from_rand_min
+	var target_from_rand_max_prev: Vector2 = target_from_rand_max
+	
+	target_to = target_from_prev
+	target_to_rand_min = target_from_rand_min_prev
+	target_to_rand_max = target_from_rand_max_prev
+	
+	target_from = target_to_prev
+	target_from_rand_min = target_to_rand_min_prev
+	target_from_rand_max = target_to_rand_max_prev
 #endregion

@@ -4,6 +4,8 @@ class_name AnimatorBool extends Animator
 
 #region Exports
 @export_group("Target", "target_")
+@export_tool_button("Reverse") var callback_reverse: Callable = _reverse_targets
+
 @export_subgroup("To", "target_to_")
 @export var target_to: bool
 @export var target_to_rand_enabled: bool
@@ -34,4 +36,12 @@ func _ready() -> void:
 
 func _get_random_bool_value() -> bool:
 	return randi() & 0x01
+
+
+func _reverse_targets() -> void:
+	var target_to_prev: bool = target_to
+	var target_from_prev: bool = target_from
+	
+	target_to = target_from_prev
+	target_from = target_to_prev
 #endregion

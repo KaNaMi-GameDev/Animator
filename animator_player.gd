@@ -3,6 +3,7 @@
 class_name AnimatorPlayer extends Node
 
 #region Signals
+signal requested
 signal finished
 signal loop_finished(loop_index: int)
 #endregion
@@ -77,6 +78,8 @@ func play() -> void:
 	if data.repeat_count == 0 and not _has_non_zero_timing(selected_durations, selected_delays):
 		push_error("Infinite looping requires a positive duration or delay!")
 		return
+	
+	requested.emit()
 	
 	_tween = create_tween()
 	_tween.set_loops(data.repeat_count)
